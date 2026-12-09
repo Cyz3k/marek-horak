@@ -61,7 +61,16 @@ p{margin:0}
 .frame{position:relative;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow),0 0 0 1px var(--rule);overflow:hidden}
 .frame-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--rule);background:var(--paper-2)}
 .frame-bar i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
-.frame img{display:block;width:100%;height:auto;aspect-ratio:1584/820;object-fit:cover;object-position:top left}
+.slides{position:relative;aspect-ratio:1584/820}
+.slides img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .8s ease}
+.slides img.on{opacity:1;z-index:1}
+.frame-bar{align-items:center}
+.show-name{margin-left:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:12px}
+.dots button{width:44px;height:28px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:22px;height:5px;border-radius:3px;background:var(--teal-line);transition:background-color .2s,width .2s}
+.dots button[aria-current=true]::before{background:var(--teal);width:32px}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
 .hero-pic{position:relative}
 .badge{position:absolute;left:-18px;bottom:-22px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);max-width:250px}
 .badge b{display:block;font-size:1.9rem;line-height:1;color:#7fd3d5}
@@ -163,7 +172,7 @@ p{margin:0}
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
 .person{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:var(--radius);padding:24px}
-.person img{width:120px;height:120px;border-radius:10px;object-fit:cover}
+.person > img{flex:none;width:120px;height:120px;border-radius:10px;object-fit:cover}
 .person ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 footer{border-top:1px solid var(--rule);padding-block:26px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
@@ -197,7 +206,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <div class="wrap">
     <a class="brand" href="#top"><img src="../Pictures/logo-mh-kulate.png" alt="" width="36" height="36">Marek Horák</a>
     <nav aria-label="Hlavní">
-      <a href="#reseni">Řešení</a><a href="#produkty">Hotová řešení</a><a href="#ceny">Ceny</a><a href="#postup">Jak to probíhá</a><a href="#otazky">Otázky</a>
+      <a href="#reseni">Řešení</a><a href="#produkty">Hotová řešení</a><a href="#ceny">Ceny</a><a href="#postup">Jak to probíhá</a><a href="#otazky">Otázky</a><a href="#o-mne">O mně</a>
     </nav>
     <a class="btn btn-main" data-mail="konzultace" href="mailto:info@marekhorak.cz">Konzultace zdarma</a>
   </div>
@@ -213,13 +222,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
         <a class="btn btn-main" data-mail="konzultace" href="mailto:info@marekhorak.cz">Domluvit 30 min zdarma</a>
         <a class="btn btn-ghost" href="#ceny">Ceník</a>
       </div>
-      <p class="hero-note">Brno a okolí osobně, jinak online. IČO 21860785.</p>
+      <p class="hero-note">Brno a okolí: rád se potkám osobně. Jinak online přes Teams. IČO 21860785.</p>
     </div>
     <div class="hero-pic">
-      <div class="frame">
-        <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="../Pictures/keywatcher/klice.png" alt="Ukázka aplikace Provozník: přehled klíčů se stavem, číslem, názvem a vlastníkem" width="1584" height="820">
+      <div class="frame" id="show" aria-roledescription="prezentace" aria-label="Ukázky aplikací">
+        <div class="frame-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="show-name" id="show-name" aria-live="polite">Provozník: evidence klíčů</span></div>
+        <div class="slides">
+          <img class="on" src="../Pictures/keywatcher/klice.png" alt="Provozník: přehled klíčů se stavem, číslem, názvem a vlastníkem" data-name="Provozník: evidence klíčů" width="1584" height="820">
+          <img src="../Pictures/acr/nova-zadost.webp" alt="Schvalování přístupů: formulář nové žádosti" data-name="Schvalování přístupů" width="1600" height="719" loading="lazy">
+          <img src="../Pictures/kpi/setkani.webp" alt="Hodnoticí setkání: přehled setkání se stavem a skóre" data-name="Hodnoticí setkání" width="1600" height="682" loading="lazy">
+          <img src="../Pictures/acr/zadosti.webp" alt="Schvalování přístupů: přehled žádostí" data-name="Schvalování přístupů" width="1600" height="717" loading="lazy">
+          <img src="../Pictures/keywatcher/skoleni.png" alt="Provozník: přehled školení" data-name="Provozník: školení" loading="lazy">
+        </div>
       </div>
+      <div class="dots" role="group" aria-label="Vybrat ukázku"></div>
     </div>
   </div>
 </section>
@@ -430,7 +446,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
-<section class="band soft contact" id="kontakt">
+<section class="band soft contact" id="o-mne">
   <div class="wrap">
     <div>
       <h2>Popište mi, co vás zdržuje</h2>
@@ -442,13 +458,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
     </div>
     <div class="person">
       <img src="../Pictures/profil.webp" alt="Marek Horák" width="120" height="120">
+      <div>
+      <p style="margin-bottom:12px;color:var(--ink-2)">Jsem Marek Horák. Přes 6 let stavím aplikace v Power Platform a Microsoft 365. Vystudoval jsem automatizaci, takže rozumím provozu, nejen IT.</p>
       <ul>
         <li><strong>Marek Horák</strong></li>
         <li>info@marekhorak.cz</li>
         <li>+420 777 212 182</li>
-        <li>Brno, IČO 21860785</li>
+        <li>Brno a okolí: možné osobní setkání</li>
+        <li>IČO 21860785</li>
         <li><a href="https://www.linkedin.com/in/marek-hor%C3%A1k-a44666151/">LinkedIn</a></li>
       </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -494,11 +514,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
       b.addEventListener('click',()=>{img.src='../Pictures/'+g.dir+'/'+it[0]+'.webp';img.alt=g.name+': '+it[1];img.width=it[3];img.height=it[4];cap.textContent=it[2];img.setAttribute('aria-label','Zvětšit: '+img.alt);
         box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});box.appendChild(b);});
   });
+  const show=document.getElementById('show'),sl=[...show.querySelectorAll('.slides img')],nm=document.getElementById('show-name'),dots=document.querySelector('.dots');
+  let cur=0,timer=null;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go=i=>{sl[cur].classList.remove('on');cur=(i+sl.length)%sl.length;sl[cur].classList.add('on');nm.textContent=sl[cur].dataset.name;
+    dots.querySelectorAll('button').forEach((d,j)=>d.setAttribute('aria-current',String(j===cur)));};
+  sl.forEach((img,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Ukázka '+(i+1)+': '+img.dataset.name);d.setAttribute('aria-current',String(i===0));
+    d.addEventListener('click',()=>{go(i);restart();});dots.appendChild(d);});
+  const start=()=>{if(!still&&!timer)timer=setInterval(()=>go(cur+1),5000);},stop=()=>{clearInterval(timer);timer=null;},restart=()=>{stop();start();};
+  show.addEventListener('mouseenter',stop);show.addEventListener('mouseleave',start);
+  show.addEventListener('focusin',stop);show.addEventListener('focusout',start);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  start();
   const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap');
   const openLb=img=>{lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt;const fc=img.closest('figure');lbCap.textContent=fc&&fc.querySelector('figcaption')?fc.querySelector('figcaption').textContent:img.alt;
     if(typeof lb.showModal==='function'){lb.showModal();}else{window.open(img.src,'_blank');}};
-  document.querySelectorAll('.gal-main img,.case .shots img,.frame img').forEach(img=>{
-    img.classList.add('zoom');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Zvětšit: '+img.alt);
+  document.querySelectorAll('.gal-main img,.case .shots img,.slides img').forEach(img=>{
+    img.classList.add('zoom');img.tabIndex=img.closest('.slides')?-1:0;img.setAttribute('role','button');img.setAttribute('aria-label','Zvětšit: '+img.alt);
     img.addEventListener('click',()=>openLb(img));
     img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img);}});
   });
