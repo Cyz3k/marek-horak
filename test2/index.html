@@ -91,6 +91,21 @@ p{margin:0}
 .price a{margin-left:auto;font-weight:600}
 .flag{margin-top:12px;font-size:14px;color:#7a4b00;background:#fff4dc;border-radius:6px;padding:8px 12px}
 
+
+/* acr product */
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 56px;align-items:start}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--teal-ink);background:var(--teal-soft);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.product .lead{margin-top:14px}
+.product ul.facts{margin:20px 0 0;padding-left:1.1em;display:grid;gap:8px;color:var(--ink-2)}
+.product .stops{grid-template-columns:none;margin-top:24px}
+.product .price{margin-top:24px}
+.gal-main{margin:0}
+.gal-main img{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.gal-main figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.thumbs button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);background:#fff;font:500 15px inherit;font-family:inherit;color:var(--ink-2);cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+@media (max-width:980px){.product{grid-template-columns:minmax(0,1fr)}}
 /* cases */
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 48px;padding-block:30px;border-top:1px solid var(--rule)}
 .case:last-of-type{border-bottom:1px solid var(--rule)}
@@ -173,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <div class="wrap">
     <a class="brand" href="#top"><img src="../Pictures/logo-mh-kulate.png" alt="" width="36" height="36">Marek Horák</a>
     <nav aria-label="Hlavní">
-      <a href="#reseni">Řešení</a><a href="#ceny">Ceny</a><a href="#postup">Jak to probíhá</a><a href="#otazky">Otázky</a>
+      <a href="#reseni">Řešení</a><a href="#acr">Schvalování přístupů</a><a href="#ceny">Ceny</a><a href="#postup">Jak to probíhá</a><a href="#otazky">Otázky</a>
     </nav>
     <a class="btn btn-main" data-mail="konzultace" href="mailto:info@marekhorak.cz">Konzultace zdarma</a>
   </div>
@@ -264,7 +279,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
-<section class="band soft">
+<section class="band soft" id="acr">
+  <div class="wrap product">
+    <div>
+      <span class="tag">Hotové řešení, připravené k nasazení</span>
+      <h2>Schvalování přístupů</h2>
+      <p class="lead">Konec přeposílání e-mailů „potřebuju přístup na sdílený disk“. Žádost sama projde všemi, kdo ji musí schválit, a IT dostane vše potřebné k nastavení.</p>
+      <ol class="stops">
+        <li><b>Žádost</b>Zaměstnanec vybere zdroj a napíše proč</li>
+        <li><b>Schválení</b>Až 4 stupně: vedoucí, správce zdroje, náměstek, ředitel</li>
+        <li><b>IT</b>E-mail se vším k nastavení, jedním kliknutím hotovo</li>
+      </ol>
+      <ul class="facts">
+        <li>Schvalování přímo v Teams nebo Outlooku jedním kliknutím.</li>
+        <li>Přehled všech žádostí a jejich stavu na jednom místě, dohledatelné pro audit a GDPR.</li>
+        <li>Pro organizace s více odděleními: úřady, příspěvkové organizace, výroba.</li>
+      </ul>
+      <p class="flag">Jen standardní konektory, žádné prémiové. Potřebujete Microsoft 365 a jeden placený účet (stačí Business Basic), pod kterým běží automatizace.</p>
+      <div class="price"><strong>od 20 000 Kč</strong><span>nasazení 1 až 2 týdny</span><a data-mail="pristupy" href="mailto:info@marekhorak.cz">Chci ukázku</a></div>
+    </div>
+    <div>
+      <figure class="gal-main"><img id="acr-img" src="../Pictures/acr/nova-zadost.webp" alt="Schvalování přístupů: formulář nové žádosti" width="1600" height="719"><figcaption id="acr-cap">Nová žádost: výběr zdroje ze stromu, úroveň přístupu a náhled schvalovací cesty.</figcaption></figure>
+      <div class="thumbs" role="group" aria-label="Obrazovky aplikace"></div>
+      <p class="pnote">Snímky z vývojového prostředí s testovacími daty. Řešení zatím neběží v ostrém provozu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap">
     <div class="sec-head">
       <h2>Co už běží</h2>
@@ -286,7 +328,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
-<section class="band" id="ceny">
+<section class="band soft" id="ceny">
   <div class="wrap">
     <div class="sec-head">
       <h2>Ceník</h2>
@@ -300,6 +342,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
         <tr><td><b>Evidence klíčů, majetku nebo zápůjček</b><span>SharePoint, nebo Google pro firmy bez M365</span></td><td class="t">od 8 000 Kč</td><td>do týdne</td></tr>
         <tr><td><b>Aplikace pro recepci a návštěvy</b><span>Power Apps a Power Automate</span></td><td class="t">od 15 000 Kč</td><td>1 až 2 týdny</td></tr>
         <tr><td><b>Faktury z PDF do účetnictví</b><span>Plus placená AI služba a prémiová licence</span></td><td class="t">od 18 000 Kč</td><td>1 až 2 týdny</td></tr>
+        <tr><td><b>Schvalování přístupů</b><span>Hotové řešení, nasazení a nastavení u vás</span></td><td class="t">od 20 000 Kč</td><td>1 až 2 týdny</td></tr>
         <tr><td><b>Úpravy a podpora</b><span>Změny, chyby, nové funkce</span></td><td class="t">600 Kč/h</td><td>podle domluvy</td></tr>
       </tbody>
     </table>
@@ -307,7 +350,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
-<section class="band soft" id="postup">
+<section class="band" id="postup">
   <div class="wrap">
     <div class="sec-head">
       <h2>Jak to probíhá</h2>
@@ -382,12 +425,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
     konzultace:['Konzultace zdarma','Co nás zdržuje:\nKolik lidí se toho týká:\nV čem to vedeme dnes (Excel, papír, e-mail…):\nPoužíváme Microsoft 365 (ano/ne):\nKdy se vám hodí 30 minut:'],
     schvalovani:['Dotaz: automatické připomínání schvalování','Co schvalujeme a kdo to schvaluje:\nJak dnes hlídáme lhůty:\nV jakých jazycích komunikujeme:'],
     recepce:['Dotaz: aplikace pro správu návštěv a recepci','Počet poboček:\nKdo má být o návštěvě upozorněn a jak (e-mail, Teams):\nPoužíváme Microsoft 365 (ano/ne):'],
+    pristupy:['Dotaz: schvalování přístupů','Kolik máme zaměstnanců a oddělení:\nK čemu se žádá o přístup (SharePoint, sdílené disky, systémy):\nKdo dnes přístupy schvaluje:\nPoužíváme Microsoft 365 (ano/ne):'],
     faktury:['Dotaz: vytěžování faktur z PDF','Přibližný počet faktur měsíčně:\nÚčetní systém:\nPoužíváme Microsoft 365 (ano/ne):']
   };
   document.querySelectorAll('a[data-mail]').forEach(a=>{
     const t=T[a.dataset.mail];if(!t)return;
     a.href='mailto:info@marekhorak.cz?subject='+encodeURIComponent(t[0])+'&body='+encodeURIComponent('Dobrý den,\n\n'+t[1]+'\n\nS pozdravem\n');
   });
+  const G=[
+    ['nova-zadost','Nová žádost','Nová žádost: výběr zdroje ze stromu, úroveň přístupu a náhled schvalovací cesty.',719],
+    ['prehled','Úvod','Úvodní přehled: co čeká na mé schválení, moje žádosti a co má IT nastavit.',724],
+    ['zadosti','Přehled žádostí','Přehled žádostí se stavem, kolem schválení a filtry.',717],
+    ['detail','Detail','Detail žádosti s průběhem schvalování a potvrzením od IT.',716],
+    ['email','E-mail pro IT','E-mail, který po schválení dostane IT, s tlačítkem Označit jako nastaveno.',734],
+    ['sprava','Správa','Správa zdrojů, garantů a schvalovatelů ve stromu kategorií.',718]
+  ];
+  const img=document.getElementById('acr-img'),cap=document.getElementById('acr-cap'),box=document.querySelector('.thumbs');
+  G.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g[1];b.setAttribute('aria-pressed',String(i===0));
+    b.addEventListener('click',()=>{img.src='../Pictures/acr/'+g[0]+'.webp';img.alt='Schvalování přístupů: '+g[1];img.height=g[3];img.width=g[0]==='email'?1277:1600;cap.textContent=g[2];
+      box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});box.appendChild(b);});
 }
 </script>
 </body>
