@@ -188,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <div class="wrap">
     <a class="brand" href="#top"><img src="../Pictures/logo-mh-kulate.png" alt="" width="36" height="36">Marek Horák</a>
     <nav aria-label="Hlavní">
-      <a href="#reseni">Řešení</a><a href="#acr">Schvalování přístupů</a><a href="#ceny">Ceny</a><a href="#postup">Jak to probíhá</a><a href="#otazky">Otázky</a>
+      <a href="#reseni">Řešení</a><a href="#produkty">Hotová řešení</a><a href="#ceny">Ceny</a><a href="#postup">Jak to probíhá</a><a href="#otazky">Otázky</a>
     </nav>
     <a class="btn btn-main" data-mail="konzultace" href="mailto:info@marekhorak.cz">Konzultace zdarma</a>
   </div>
@@ -279,10 +279,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
-<section class="band soft" id="acr">
-  <div class="wrap product">
+<section class="band soft" id="produkty">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Hotová řešení</h2>
+      <p class="lead">Aplikace, které stačí nasadit a nastavit. Dostanete licenci k užívání, instalaci a úpravy na míru platíte zvlášť. Ani jedna nepotřebuje placené rozšíření Power Platform.</p>
+    </div>
+  </div>
+  <div class="wrap product" id="acr">
     <div>
-      <span class="tag">Hotové řešení, připravené k nasazení</span>
+      <span class="tag">Připravené k nasazení</span>
       <h2>Schvalování přístupů</h2>
       <p class="lead">Konec přeposílání e-mailů „potřebuju přístup na sdílený disk“. Žádost sama projde všemi, kdo ji musí schválit, a IT dostane vše potřebné k nastavení.</p>
       <ol class="stops">
@@ -296,12 +302,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
         <li>Pro organizace s více odděleními: úřady, příspěvkové organizace, výroba.</li>
       </ul>
       <p class="flag">Jen standardní konektory, žádné prémiové. Potřebujete Microsoft 365 a jeden placený účet (stačí Business Basic), pod kterým běží automatizace.</p>
-      <div class="price"><strong>od 20 000 Kč</strong><span>nasazení 1 až 2 týdny</span><a data-mail="pristupy" href="mailto:info@marekhorak.cz">Chci ukázku</a></div>
+      <div class="price"><strong>od 20 000 Kč</strong><span>licence a instalace, 1 až 2 týdny</span><a data-mail="pristupy" href="mailto:info@marekhorak.cz">Chci ukázku</a></div>
     </div>
     <div>
-      <figure class="gal-main"><img id="acr-img" src="../Pictures/acr/nova-zadost.webp" alt="Schvalování přístupů: formulář nové žádosti" width="1600" height="719"><figcaption id="acr-cap">Nová žádost: výběr zdroje ze stromu, úroveň přístupu a náhled schvalovací cesty.</figcaption></figure>
-      <div class="thumbs" role="group" aria-label="Obrazovky aplikace"></div>
+      <figure class="gal-main" data-gal="acr"><img src="../Pictures/acr/nova-zadost.webp" alt="Schvalování přístupů: formulář nové žádosti" width="1600" height="719"><figcaption>Nová žádost: výběr zdroje ze stromu, úroveň přístupu a náhled schvalovací cesty.</figcaption></figure>
+      <div class="thumbs" data-for="acr" role="group" aria-label="Obrazovky aplikace Schvalování přístupů"></div>
       <p class="pnote">Snímky z vývojového prostředí s testovacími daty. Řešení zatím neběží v ostrém provozu.</p>
+    </div>
+  </div>
+  <div class="wrap product" id="kpi" style="margin-top:clamp(56px,7vw,96px)">
+    <div>
+      <span class="tag">Ve vývoji</span>
+      <h2>Hodnoticí setkání se zaměstnanci</h2>
+      <p class="lead">Žádné hodnocení ve Wordu, tisk k podpisu a šanony. Aplikace provede vedoucího celým setkáním a na konci vznikne podepsané PDF.</p>
+      <ol class="stops">
+        <li><b>Plán</b>Schůzka v kalendáři, případně online v Teams</li>
+        <li><b>Hodnocení</b>Předem nastavené ukazatele podle pozice a střediska</li>
+        <li><b>Podpis</b>Obě strany na tabletu nebo v počítači, PDF se uloží a odešle</li>
+      </ol>
+      <ul class="facts">
+        <li>Měsíční, čtvrtletní a roční setkání.</li>
+        <li>Personální oddělení má přehled o všech setkáních a jejich stavu.</li>
+        <li>Čeština i druhý jazyk.</li>
+      </ul>
+      <p class="flag">Jen standardní konektory, žádné prémiové ani doplňky třetích stran, PDF bez placených nástrojů. Potřebujete Microsoft 365 a jeden placený servisní účet (stačí Business Basic).</p>
+      <div class="price"><strong>od 25 000 Kč</strong><span>licence a instalace, 2 týdny</span><a data-mail="kpi" href="mailto:info@marekhorak.cz">Chci ukázku</a></div>
+    </div>
+    <div>
+      <figure class="gal-main" data-gal="kpi"><img src="../Pictures/kpi/setkani.webp" alt="Hodnoticí setkání: přehled setkání se stavem a skóre" width="1600" height="682" loading="lazy"><figcaption>Přehled setkání: typ, období, stav a výsledné skóre.</figcaption></figure>
+      <div class="thumbs" data-for="kpi" role="group" aria-label="Obrazovky aplikace Hodnoticí setkání"></div>
+      <p class="pnote">Snímky z vývojového prostředí s testovacími daty. Plánování setkání se dokončuje, u zákazníka zatím neběží.</p>
     </div>
   </div>
 </section>
@@ -342,8 +372,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
         <tr><td><b>Evidence klíčů, majetku nebo zápůjček</b><span>SharePoint, nebo Google pro firmy bez M365</span></td><td class="t">od 8 000 Kč</td><td>do týdne</td></tr>
         <tr><td><b>Aplikace pro recepci a návštěvy</b><span>Power Apps a Power Automate</span></td><td class="t">od 15 000 Kč</td><td>1 až 2 týdny</td></tr>
         <tr><td><b>Faktury z PDF do účetnictví</b><span>Plus placená AI služba a prémiová licence</span></td><td class="t">od 18 000 Kč</td><td>1 až 2 týdny</td></tr>
-        <tr><td><b>Schvalování přístupů</b><span>Hotové řešení, nasazení a nastavení u vás</span></td><td class="t">od 20 000 Kč</td><td>1 až 2 týdny</td></tr>
-        <tr><td><b>Úpravy a podpora</b><span>Změny, chyby, nové funkce</span></td><td class="t">600 Kč/h</td><td>podle domluvy</td></tr>
+        <tr><td><b>Schvalování přístupů</b><span>Hotové řešení: licence k užívání a instalace</span></td><td class="t">od 20 000 Kč</td><td>1 až 2 týdny</td></tr>
+        <tr><td><b>Hodnoticí setkání se zaměstnanci</b><span>Hotové řešení: licence k užívání a instalace</span></td><td class="t">od 25 000 Kč</td><td>2 týdny</td></tr>
+        <tr><td><b>Úpravy a podpora</b><span>Úpravy na míru, chyby, nové funkce</span></td><td class="t">600 Kč/h</td><td>podle domluvy</td></tr>
       </tbody>
     </table>
     <p class="pnote">Nejsem plátce DPH, uvedené ceny jsou konečné. Dodání platí pro základní verzi. Když se během zadání ukáže, že je potřeba víc upřesnit, počítejte zhruba s dalším týdnem.</p>
@@ -426,24 +457,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
     schvalovani:['Dotaz: automatické připomínání schvalování','Co schvalujeme a kdo to schvaluje:\nJak dnes hlídáme lhůty:\nV jakých jazycích komunikujeme:'],
     recepce:['Dotaz: aplikace pro správu návštěv a recepci','Počet poboček:\nKdo má být o návštěvě upozorněn a jak (e-mail, Teams):\nPoužíváme Microsoft 365 (ano/ne):'],
     pristupy:['Dotaz: schvalování přístupů','Kolik máme zaměstnanců a oddělení:\nK čemu se žádá o přístup (SharePoint, sdílené disky, systémy):\nKdo dnes přístupy schvaluje:\nPoužíváme Microsoft 365 (ano/ne):'],
+    kpi:['Dotaz: hodnoticí setkání se zaměstnanci','Kolik máme zaměstnanců a vedoucích:\nJak často hodnotíme (měsíčně, čtvrtletně, ročně):\nV čem to děláme dnes (Word, Excel, papír):\nPoužíváme Microsoft 365 (ano/ne):'],
     faktury:['Dotaz: vytěžování faktur z PDF','Přibližný počet faktur měsíčně:\nÚčetní systém:\nPoužíváme Microsoft 365 (ano/ne):']
   };
   document.querySelectorAll('a[data-mail]').forEach(a=>{
     const t=T[a.dataset.mail];if(!t)return;
     a.href='mailto:info@marekhorak.cz?subject='+encodeURIComponent(t[0])+'&body='+encodeURIComponent('Dobrý den,\n\n'+t[1]+'\n\nS pozdravem\n');
   });
-  const G=[
-    ['nova-zadost','Nová žádost','Nová žádost: výběr zdroje ze stromu, úroveň přístupu a náhled schvalovací cesty.',719],
-    ['prehled','Úvod','Úvodní přehled: co čeká na mé schválení, moje žádosti a co má IT nastavit.',724],
-    ['zadosti','Přehled žádostí','Přehled žádostí se stavem, kolem schválení a filtry.',717],
-    ['detail','Detail','Detail žádosti s průběhem schvalování a potvrzením od IT.',716],
-    ['email','E-mail pro IT','E-mail, který po schválení dostane IT, s tlačítkem Označit jako nastaveno.',734],
-    ['sprava','Správa','Správa zdrojů, garantů a schvalovatelů ve stromu kategorií.',718]
-  ];
-  const img=document.getElementById('acr-img'),cap=document.getElementById('acr-cap'),box=document.querySelector('.thumbs');
-  G.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g[1];b.setAttribute('aria-pressed',String(i===0));
-    b.addEventListener('click',()=>{img.src='../Pictures/acr/'+g[0]+'.webp';img.alt='Schvalování přístupů: '+g[1];img.height=g[3];img.width=g[0]==='email'?1277:1600;cap.textContent=g[2];
-      box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});box.appendChild(b);});
+  const GAL={
+    acr:{dir:'acr',name:'Schvalování přístupů',items:[
+      ['nova-zadost','Nová žádost','Nová žádost: výběr zdroje ze stromu, úroveň přístupu a náhled schvalovací cesty.',1600,719],
+      ['prehled','Úvod','Úvodní přehled: co čeká na mé schválení, moje žádosti a co má IT nastavit.',1600,724],
+      ['zadosti','Přehled žádostí','Přehled žádostí se stavem, kolem schválení a filtry.',1600,717],
+      ['detail','Detail','Detail žádosti s průběhem schvalování a potvrzením od IT.',1600,716],
+      ['email','E-mail pro IT','E-mail, který po schválení dostane IT, s tlačítkem Označit jako nastaveno.',1277,734],
+      ['sprava','Správa','Správa zdrojů, garantů a schvalovatelů ve stromu kategorií.',1600,718]]},
+    kpi:{dir:'kpi',name:'Hodnoticí setkání',items:[
+      ['setkani','Setkání','Přehled setkání: typ, období, stav a výsledné skóre.',1600,682],
+      ['katalog','Katalog KPI','Úprava ukazatele: jednotka, váha a pro která střediska a pozice platí.',1600,685],
+      ['lide','Lidé','Lidé a hierarchie, pozice a nadřízení se dají načíst z Entra ID.',1600,685]]}
+  };
+  document.querySelectorAll('.thumbs[data-for]').forEach(box=>{
+    const g=GAL[box.dataset.for],fig=document.querySelector('[data-gal="'+box.dataset.for+'"]'),img=fig.querySelector('img'),cap=fig.querySelector('figcaption');
+    g.items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.textContent=it[1];b.setAttribute('aria-pressed',String(i===0));
+      b.addEventListener('click',()=>{img.src='../Pictures/'+g.dir+'/'+it[0]+'.webp';img.alt=g.name+': '+it[1];img.width=it[3];img.height=it[4];cap.textContent=it[2];
+        box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});box.appendChild(b);});
+  });
 }
 </script>
 </body>
