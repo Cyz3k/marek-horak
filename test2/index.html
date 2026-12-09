@@ -106,6 +106,15 @@ p{margin:0}
 .thumbs button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);background:#fff;font:500 15px inherit;font-family:inherit;color:var(--ink-2);cursor:pointer}
 .thumbs button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
 @media (max-width:980px){.product{grid-template-columns:minmax(0,1fr)}}
+
+/* lightbox */
+.zoom{cursor:zoom-in}
+.lb{border:0;padding:0;margin:auto;max-width:min(96vw,1700px);max-height:94vh;background:transparent;overflow:visible}
+.lb::backdrop{background:rgb(10 18 17 / .86)}
+.lb img{display:block;max-width:min(96vw,1700px);max-height:86vh;width:auto;height:auto;border-radius:8px;background:#fff}
+.lb p{margin:10px 0 0;color:#e8efee;font-size:15px;text-align:center}
+.lb button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.zoom-hint{font-size:14px;color:var(--muted)}
 /* cases */
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 48px;padding-block:30px;border-top:1px solid var(--rule)}
 .case:last-of-type{border-bottom:1px solid var(--rule)}
@@ -284,6 +293,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
     <div class="sec-head">
       <h2>Hotová řešení</h2>
       <p class="lead">Aplikace, které stačí nasadit a nastavit. Dostanete licenci k užívání, instalaci a úpravy na míru platíte zvlášť. Ani jedna nepotřebuje placené rozšíření Power Platform.</p>
+      <p class="flag" style="background:var(--teal-soft);color:var(--teal-ink)"><b>Ve vašich barvách.</b> Aplikace přebarvím podle vašeho grafického manuálu, stačí 5 barev a logo. Pošlete je před úvodní schůzkou a ukázku uvidíte rovnou ve svém firemním stylu.</p>
     </div>
   </div>
   <div class="wrap product" id="acr">
@@ -307,7 +317,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
     <div>
       <figure class="gal-main" data-gal="acr"><img src="../Pictures/acr/nova-zadost.webp" alt="Schvalování přístupů: formulář nové žádosti" width="1600" height="719"><figcaption>Nová žádost: výběr zdroje ze stromu, úroveň přístupu a náhled schvalovací cesty.</figcaption></figure>
       <div class="thumbs" data-for="acr" role="group" aria-label="Obrazovky aplikace Schvalování přístupů"></div>
-      <p class="pnote">Snímky z vývojového prostředí s testovacími daty. Řešení zatím neběží v ostrém provozu.</p>
+      <p class="pnote">Kliknutím snímek zvětšíte. Snímky jsou z vývojového prostředí s testovacími daty, řešení zatím neběží v ostrém provozu.</p>
     </div>
   </div>
   <div class="wrap product" id="kpi" style="margin-top:clamp(56px,7vw,96px)">
@@ -331,7 +341,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
     <div>
       <figure class="gal-main" data-gal="kpi"><img src="../Pictures/kpi/pdf.webp" alt="Hodnoticí setkání: zápis v PDF" width="557" height="770" loading="lazy"><figcaption>Zápis ze setkání: ukazatele, váhy, skóre, komentáře a podpisy obou stran.</figcaption></figure>
       <div class="thumbs" data-for="kpi" role="group" aria-label="Obrazovky aplikace Hodnoticí setkání"></div>
-      <p class="pnote">Snímky z vývojového prostředí s testovacími daty. Plánování setkání se dokončuje, u zákazníka zatím neběží.</p>
+      <p class="pnote">Kliknutím snímek zvětšíte. Snímky jsou z vývojového prostředí s testovacími daty, plánování setkání se dokončuje, u zákazníka zatím neběží.</p>
     </div>
   </div>
 </section>
@@ -387,7 +397,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
       <h2>Jak to probíhá</h2>
     </div>
     <ol class="steps">
-      <li><h3>Konzultace</h3><span class="when">30 min, zdarma</span><p>Projdeme, jak proces funguje dnes a kde se zdržuje.</p></li>
+      <li><h3>Konzultace</h3><span class="when">30 min, zdarma</span><p>Projdeme, jak proces funguje dnes a kde se zdržuje. Pošlete-li předem logo a barvy, ukážu aplikaci ve vašem stylu.</p></li>
       <li><h3>Rozpis a cena</h3><span class="when">po konzultaci</span><p>Dostanete rozpis prací s cenou a termínem.</p></li>
       <li><h3>Základní verze</h3><span class="when">do týdne</span><p>Postavím ji a osobně zaškolím lidi, kteří s ní budou pracovat.</p></li>
       <li><h3>Doladění</h3><span class="when">zhruba další týden</span><p>Zapracuji připomínky z reálného provozu.</p></li>
@@ -413,6 +423,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   <div class="wrap">
     <div class="sec-head"><h2>Časté otázky</h2></div>
     <div class="faq">
+      <details><summary>Může aplikace vypadat jako naše firma?</summary><p>Ano. Stačí 5 barev z vašeho grafického manuálu a logo (soubor nebo odkaz na něj). Aplikace i e-maily, které posílá, pak budou ve vašem firemním stylu.</p></details>
       <details><summary>Musím dokupovat licence?</summary><p>Většinou ne. Aplikace stavím na standardních konektorech, které jsou součástí běžných licencí Microsoft 365. Když řešení prémiovou licenci potřebuje (například vytěžování faktur), dozvíte se to i s cenou ještě před objednávkou.</p></details>
       <details><summary>Komu aplikace patří?</summary><p>Aplikace postavená na míru podle vašeho zadání přechází do vašeho vlastnictví podle smlouvy. U mých hotových řešení, jako je Provozník, dostanete licenci k užívání.</p></details>
       <details><summary>Kde jsou uložená naše data?</summary><p>Ve vašem Microsoft 365 nebo ve vašem Google účtu. Nic nepřenáším na vlastní servery.</p></details>
@@ -448,12 +459,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
 </section>
 </main>
 
+<dialog class="lb" id="lb" aria-label="Zvětšený snímek"><button type="button" id="lb-close" aria-label="Zavřít">×</button><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
+
 <footer><div class="wrap"><span>Marek Horák, IČO 21860785, Brno</span><span>Aplikace a automatizace v Microsoft 365</span></div></footer>
 
 <script>
 {
   const T={
-    konzultace:['Konzultace zdarma','Co nás zdržuje:\nKolik lidí se toho týká:\nV čem to vedeme dnes (Excel, papír, e-mail…):\nPoužíváme Microsoft 365 (ano/ne):\nKdy se vám hodí 30 minut:'],
+    konzultace:['Konzultace zdarma','Co nás zdržuje:\nKolik lidí se toho týká:\nV čem to vedeme dnes (Excel, papír, e-mail…):\nPoužíváme Microsoft 365 (ano/ne):\nKdy se vám hodí 30 minut:\nLogo (odkaz nebo příloha) a barvy z grafického manuálu, pokud chcete ukázku ve svém stylu:'],
     schvalovani:['Dotaz: automatické připomínání schvalování','Co schvalujeme a kdo to schvaluje:\nJak dnes hlídáme lhůty:\nV jakých jazycích komunikujeme:'],
     recepce:['Dotaz: aplikace pro správu návštěv a recepci','Počet poboček:\nKdo má být o návštěvě upozorněn a jak (e-mail, Teams):\nPoužíváme Microsoft 365 (ano/ne):'],
     pristupy:['Dotaz: schvalování přístupů','Kolik máme zaměstnanců a oddělení:\nK čemu se žádá o přístup (SharePoint, sdílené disky, systémy):\nKdo dnes přístupy schvaluje:\nPoužíváme Microsoft 365 (ano/ne):'],
@@ -483,9 +496,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
   document.querySelectorAll('.thumbs[data-for]').forEach(box=>{
     const g=GAL[box.dataset.for],fig=document.querySelector('[data-gal="'+box.dataset.for+'"]'),img=fig.querySelector('img'),cap=fig.querySelector('figcaption');
     g.items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.textContent=it[1];b.setAttribute('aria-pressed',String(i===0));
-      b.addEventListener('click',()=>{img.src='../Pictures/'+g.dir+'/'+it[0]+'.webp';img.alt=g.name+': '+it[1];img.width=it[3];img.height=it[4];cap.textContent=it[2];
+      b.addEventListener('click',()=>{img.src='../Pictures/'+g.dir+'/'+it[0]+'.webp';img.alt=g.name+': '+it[1];img.width=it[3];img.height=it[4];cap.textContent=it[2];img.setAttribute('aria-label','Zvětšit: '+img.alt);
         box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});box.appendChild(b);});
   });
+  const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap');
+  const openLb=img=>{lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt;const fc=img.closest('figure');lbCap.textContent=fc&&fc.querySelector('figcaption')?fc.querySelector('figcaption').textContent:img.alt;
+    if(typeof lb.showModal==='function'){lb.showModal();}else{window.open(img.src,'_blank');}};
+  document.querySelectorAll('.gal-main img,.case .shots img,.frame img').forEach(img=>{
+    img.classList.add('zoom');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Zvětšit: '+img.alt);
+    img.addEventListener('click',()=>openLb(img));
+    img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img);}});
+  });
+  document.getElementById('lb-close').addEventListener('click',()=>lb.close());
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbImg)lb.close();});
 }
 </script>
 </body>
