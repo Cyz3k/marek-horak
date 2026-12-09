@@ -100,7 +100,7 @@ p{margin:0}
 .product .stops{grid-template-columns:none;margin-top:24px}
 .product .price{margin-top:24px}
 .gal-main{margin:0}
-.gal-main img{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.gal-main img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff;border-radius:var(--radius);border:1px solid var(--rule);box-shadow:var(--shadow)}
 .gal-main figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .thumbs button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);background:#fff;font:500 15px inherit;font-family:inherit;color:var(--ink-2);cursor:pointer}
@@ -329,7 +329,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
       <div class="price"><strong>od 25 000 Kč</strong><span>licence a instalace, 2 týdny</span><a data-mail="kpi" href="mailto:info@marekhorak.cz">Chci ukázku</a></div>
     </div>
     <div>
-      <figure class="gal-main" data-gal="kpi"><img src="../Pictures/kpi/setkani.webp" alt="Hodnoticí setkání: přehled setkání se stavem a skóre" width="1600" height="682" loading="lazy"><figcaption>Přehled setkání: typ, období, stav a výsledné skóre.</figcaption></figure>
+      <figure class="gal-main" data-gal="kpi"><img src="../Pictures/kpi/pdf.webp" alt="Hodnoticí setkání: zápis v PDF" width="557" height="770" loading="lazy"><figcaption>Zápis ze setkání: ukazatele, váhy, skóre, komentáře a podpisy obou stran.</figcaption></figure>
       <div class="thumbs" data-for="kpi" role="group" aria-label="Obrazovky aplikace Hodnoticí setkání"></div>
       <p class="pnote">Snímky z vývojového prostředí s testovacími daty. Plánování setkání se dokončuje, u zákazníka zatím neběží.</p>
     </div>
@@ -473,9 +473,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
       ['email','E-mail pro IT','E-mail, který po schválení dostane IT, s tlačítkem Označit jako nastaveno.',1277,734],
       ['sprava','Správa','Správa zdrojů, garantů a schvalovatelů ve stromu kategorií.',1600,718]]},
     kpi:{dir:'kpi',name:'Hodnoticí setkání',items:[
+      ['pdf','Zápis v PDF','Zápis ze setkání: ukazatele, váhy, skóre, komentáře a podpisy obou stran.',557,770],
       ['setkani','Setkání','Přehled setkání: typ, období, stav a výsledné skóre.',1600,682],
       ['katalog','Katalog KPI','Úprava ukazatele: jednotka, váha a pro která střediska a pozice platí.',1600,685],
-      ['lide','Lidé','Lidé a hierarchie, pozice a nadřízení se dají načíst z Entra ID.',1600,685]]}
+      ['lide','Lidé','Lidé a hierarchie, pozice a nadřízení se dají načíst z Entra ID.',1600,685],
+      ['email-komentar','E-mail zaměstnanci','Upozornění zaměstnanci: hodnocení je vyplněné, doplňte komentář.',1287,440],
+      ['email-pdf','E-mail s PDF','Podepsaný zápis přijde oběma stranám e-mailem a uloží se v aplikaci.',1277,478]]}
   };
   document.querySelectorAll('.thumbs[data-for]').forEach(box=>{
     const g=GAL[box.dataset.for],fig=document.querySelector('[data-gal="'+box.dataset.for+'"]'),img=fig.querySelector('img'),cap=fig.querySelector('figcaption');
